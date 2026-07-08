@@ -1,0 +1,8 @@
+{
+  "partition_approved": null,
+  "approved_by": null,
+  "approvals": [],
+  "drift_events": [],
+  "ambiguity_queue": [],
+  "notes": "Copy to partition_state.json. Every human approval, drift event, and answered ambiguity is appended here; this file is git-tracked and human-diffable, while the index lives in .cartographer/index.db."
+}

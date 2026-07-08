@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Module annotation (layer 5, advisory)",
+  "type": "object",
+  "required": ["file", "purpose", "domain_tags", "risk_flags"],
+  "properties": {
+    "file": {"type": "string"},
+    "purpose": {"type": "string", "maxLength": 1200},
+    "domain_tags": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 5},
+    "risk_flags": {"type": "array", "items": {"enum": ["auth", "money", "pii",
+      "concurrency", "crypto", "external_io", "time_sensitive", "regulatory"]}},
+    "migration_notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

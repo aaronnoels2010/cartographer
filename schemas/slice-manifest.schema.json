@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Slice manifest",
+  "type": "object",
+  "required": ["slice_id", "name", "kind", "migration_order", "entrypoints", "files"],
+  "properties": {
+    "slice_id": {"type": "string", "pattern": "^slice-[0-9]{3}$"},
+    "name": {"type": "string"},
+    "kind": {"enum": ["vertical", "foundation", "dead"]},
+    "migration_order": {"type": "integer", "minimum": 0},
+    "entrypoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "name", "file"],
+        "properties": {
+          "kind": {"enum": ["http_route", "cli", "job", "consumer", "main", "handler"]},
+          "name": {"type": "string"},
+          "file": {"type": "string"},
+          "line": {"type": "integer"}
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "hash"],
+        "properties": {"path": {"type": "string"}, "hash": {"type": ["string", "null"]}}
+      }
+    },
+    "tables_owned": {"type": "array", "items": {"type": "string"}},
+    "tables_read": {"type": "array", "items": {"type": "string"}},
+    "seam_decisions_required": {"type": "array", "items": {"type": "string"}},
+    "depends_on": {"type": "array", "items": {"type": "string"}},
+    "token_estimate": {"type": ["integer", "null"]},
+    "sizing_advisory": {"enum": ["ok", "split", "merge_candidate", null]},
+    "runtime_hits": {"type": ["integer", "null"]},
+    "behavioral_inventory": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["entrypoint", "behavior", "evidence"],
+        "properties": {
+          "entrypoint": {"type": "string"},
+          "behavior": {"type": "string"},
+          "evidence": {"type": "string", "description": "file:line"},
+          "side_effects": {"type": "array", "items": {"type": "string"}},
+          "keep_bug": {"type": ["boolean", "null"]},
+          "characterization_test": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "open_questions": {"type": "array", "items": {"type": "object",
+      "required": ["question"], "properties": {
+        "question": {"type": "string"},
+        "blocking": {"type": "boolean"},
+        "answer": {"type": ["string", "null"]},
+        "answered_by": {"type": ["string", "null"]}}}}
+  }
+}

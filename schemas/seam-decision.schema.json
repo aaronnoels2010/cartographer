@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Seam decision (shared-write table)",
+  "type": "object",
+  "required": ["table", "slices", "options", "recommendation", "status"],
+  "properties": {
+    "table": {"type": "string"},
+    "slices": {"type": "array", "items": {"type": "string"}, "minItems": 2},
+    "options": {
+      "type": "object",
+      "required": ["single_owner_api", "shared_db_transition", "merge_slices"],
+      "properties": {
+        "single_owner_api": {"type": "object", "properties": {
+          "owner": {"type": "string"},
+          "api_needed": {"type": "string"},
+          "evidence": {"type": "array", "items": {"type": "string"}}}},
+        "shared_db_transition": {"type": "object", "properties": {
+          "constraints": {"type": "array", "items": {"type": "string"}},
+          "evidence": {"type": "array", "items": {"type": "string"}}}},
+        "merge_slices": {"type": "object", "properties": {
+          "combined_token_estimate": {"type": "integer"},
+          "busts_budget": {"type": "boolean"}}}
+      }
+    },
+    "recommendation": {"enum": ["single_owner_api", "shared_db_transition", "merge_slices"]},
+    "reasoning": {"type": "string"},
+    "status": {"enum": ["draft", "approved", "rejected"]},
+    "decided_by": {"type": ["string", "null"]},
+    "decided_at": {"type": ["string", "null"]}
+  }
+}
